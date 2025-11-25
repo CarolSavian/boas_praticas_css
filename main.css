@@ -1,0 +1,129 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0px;
+  font-family: sans-serif;
+}
+
+.container {
+  padding: 10px 600px;
+}
+
+.produto {
+  max-width: 640px;
+  width: 100%;
+  margin: 56px auto;
+  display: grid;
+  grid-template-columns: 33% 33% 33%;
+  grid-column-gap: 1%;
+}
+.produto__imagem {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: #2a3042;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+@media (max-width: 620px) {
+  .produto__imagem {
+    height: 200px;
+  }
+}
+.produto__nome {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  padding: 70px 18px 30px;
+  color: var(--text);
+}
+.produto__descricao {
+  padding: 50px 20px 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 0.95rem;
+  min-height: 56px;
+}
+.produto::after {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #0b0c10;
+  background: linear-gradient(180deg, var(--brand-2), var(--brand));
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 16px rgba(252, 171, 95, 0.452);
+  pointer-events: none; /* decorativo, não interativo */
+}
+.produto--em-destaque {
+  border: 2px solid gold;
+  padding: 8px;
+  background-color: #ecbe88;
+}
+.produto > .produto__imagem {
+  position: relative;
+}
+.produto > .produto__imagem::after {
+  content: "Destaque";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #1b1108;
+  background: linear-gradient(180deg, #ffe4bf, #f0caa1);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+
+.form {
+  margin: 40px;
+  max-width: 420px;
+}
+.form__control {
+  margin-bottom: 16px;
+  font-family: sans-serif;
+  display: grid;
+  flex-direction: column;
+  gap: 8px;
+  font-family: sans-serif;
+  color: var(--text);
+}
+.form__input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #444a60;
+  background-color: #151824;
+  color: var(--text);
+  outline: none;
+}
+.form__input__focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px rgba(225, 154, 87, 0.3);
+}
+.form__submit {
+  cursor: pointer;
+  padding: 10px 18px;
+  margin-top: 10px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #0b0c10;
+  background: #db6161;
+  box-shadow: 0 8px 18px rgba(225, 154, 87, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.form__submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(225, 154, 87, 0.35);
+}
+.form__submit--sending {
+  cursor: wait;
+}
+
+/*# sourceMappingURL=main.css.map */
